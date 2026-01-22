@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Buzz</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    :root{
+      --bg1:#667eea;
+      --bg2:#764ba2;
+    }
+
+    body{
+      font-family:'Cairo', sans-serif;
+      background: linear-gradient(135deg, #000000 0%, #b91c1c 55%, #000000 100%);
+      overflow-x:hidden;
+    }
+
+    /* Subtle brand-pattern background */
+    .brand-wall{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .14;
+      filter: saturate(1.05);
+    }
+
+    .brand-wall::before,
+    .brand-wall::after{
+      content:"";
+      position:absolute;
+      inset:-20vh -20vw;
+      background-repeat: repeat;
+      background-size: 360px 220px;
+      transform: rotate(-12deg);
+    }
+
+    /* Accessories brands */
+    .brand-wall::before{
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Crect width='360' height='220' fill='none'/%3E%3Cg fill='white' font-family='Arial' font-size='24' font-weight='700' opacity='.9'%3E%3Ctext x='20' y='55'%3EANKER%3C/text%3E%3Ctext x='190' y='105'%3EBELKIN%3C/text%3E%3Ctext x='40' y='165'%3ESPIGEN%3C/text%3E%3Ctext x='220' y='180'%3EOTTERBOX%3C/text%3E%3C/g%3E%3Cg fill='white' opacity='.55'%3E%3Cpath d='M110 110c0-18 14-32 32-32s32 14 32 32-14 32-32 32-32-14-32-32z'/%3E%3Cpath d='M280 60h40v40h-40z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Headphones / audio brands */
+    .brand-wall::after{
+      opacity:.9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Crect width='360' height='220' fill='none'/%3E%3Cg fill='white' font-family='Arial' font-size='24' font-weight='700' opacity='.9'%3E%3Ctext x='25' y='70'%3EJBL%3C/text%3E%3Ctext x='150' y='115'%3ESONY%3C/text%3E%3Ctext x='35' y='175'%3EBose%3C/text%3E%3Ctext x='210' y='185'%3ESennheiser%3C/text%3E%3C/g%3E%3Cg fill='white' opacity='.55'%3E%3Cpath d='M75 120c0-10 8-18 18-18h10v50H93c-10 0-18-8-18-18v-14zm210-18h10c10 0 18 8 18 18v14c0 10-8 18-18 18h-10v-50z'/%3E%3Cpath d='M105 102c0-26 21-47 47-47h56c26 0 47 21 47 47v2h-10v-2c0-20-16-37-37-37h-56c-20 0-37 16-37 37v2h-10v-2z'/%3E%3C/g%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      transform: rotate(-12deg) translate(80px, 40px);
+    }
+
+    /* Soft vignette to keep focus */
+    .vignette{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      background:
+        radial-gradient(1200px 700px at 50% 35%, rgba(255,255,255,.10), transparent 55%),
+        radial-gradient(900px 600px at 50% 90%, rgba(0,0,0,.16), transparent 55%);
+    }
+
+    .btn{
+      transition: transform .2s ease, filter .2s ease, background-color .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); filter: brightness(1.03); }
+    .btn:active{ transform: translateY(0px); }
+
+    .card{
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+  <div class="brand-wall" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <main class="relative max-w-md w-full text-center">
+    <section class="card bg-white/10 border border-white/15 rounded-3xl p-7 shadow-2xl">
+      <div class="text-7xl mb-4 select-none" aria-hidden="true">📱</div>
+      <h1 class="text-4xl font-bold text-white">Phone Buzz</h1>
+      <p class="text-white/80 mt-2 text-base">روابطنا الرسمية</p>
+
+      <div class="space-y-3 mt-6">
+        <a href="https://www.instagram.com/phone.buzz.jo?igsh=MTFzOXYyZ3czdWJicQ==" target="_blank" rel="noopener" class="btn block rounded-2xl bg-white/12 border border-white/15 p-4">
+          <div class="flex items-center justify-center gap-3 text-white">
+            <i class="fa-brands fa-instagram text-2xl" aria-hidden="true"></i>
+            <span class="text-lg font-bold">Instagram</span>
+          </div>
+        </a>
+
+        <a href="https://www.facebook.com/share/14SgKYieHCC/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn block rounded-2xl bg-white/12 border border-white/15 p-4">
+          <div class="flex items-center justify-center gap-3 text-white">
+            <i class="fa-brands fa-facebook text-2xl" aria-hidden="true"></i>
+            <span class="text-lg font-bold">Facebook</span>
+          </div>
+        </a>
+
+        <a id="waLink" href="https://wa.me/962796463818" target="_blank" rel="noopener" class="btn block rounded-2xl bg-white/12 border border-white/15 p-4">
+          <div class="flex items-center justify-center gap-3 text-white">
+            <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+            <span class="text-lg font-bold">WhatsApp</span>
+          </div>
+        </a>
+
+        <a href="https://phonebuzzjo.com/en" target="_blank" rel="noopener" class="btn block rounded-2xl bg-white/12 border border-white/15 p-4">
+          <div class="flex items-center justify-center gap-3 text-white">
+            <i class="fa-solid fa-globe text-2xl" aria-hidden="true"></i>
+            <span class="text-lg font-bold">Website</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-white/15">
+        <p class="text-white/70 text-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-location-dot text-xs" aria-hidden="true"></i>
+          <span>مواقعنا</span>
+        </p>
+        <div class="mt-3 text-white text-sm space-y-2 bg-white/5 rounded-2xl px-4 py-3 border border-white/10">
+          <a href="https://maps.app.goo.gl/UAVpAVBUnjMCzGGD6?g_st=ic" target="_blank" rel="noopener" class="flex items-center justify-between hover:text-white/90 transition">
+            <span class="flex items-center gap-2">
+              <span class="text-lg" aria-hidden="true">🏬</span>
+              <span>Taj Mall</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-80" aria-hidden="true"></i>
+          </a>
+          <a href="https://maps.app.goo.gl/YLatPi1tv1zQLytQA?g_st=ic" target="_blank" rel="noopener" class="flex items-center justify-between hover:text-white/90 transition">
+            <span class="flex items-center gap-2">
+              <span class="text-lg" aria-hidden="true">🛍️</span>
+              <span>Mecca Mall</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-80" aria-hidden="true"></i>
+          </a>
+          <a href="https://maps.app.goo.gl/PS35vjBMqfmEo3LF6?g_st=ic" target="_blank" rel="noopener" class="flex items-center justify-between hover:text-white/90 transition">
+            <span class="flex items-center gap-2">
+              <span class="text-lg" aria-hidden="true">📍</span>
+              <span>Abdalli Mall</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-80" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Optional: if a WhatsApp number is ever added later, set it here.
+    // Example: const phone = '9627XXXXXXXX'; document.getElementById('waLink').href = https://wa.me/${phone};
+  </script>
+</body>
+</html>
